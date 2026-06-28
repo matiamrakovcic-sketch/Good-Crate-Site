@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Good Crate — Fuel for Athletes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%232F5233'/%3E%3Cpath d='M12 4C9.5 7.5 7.8 10 7.8 13c0 2.6 1.9 4.7 4.2 4.7s4.2-2.1 4.2-4.7C16.2 10 14.5 7.5 12 4Z' fill='%23D97D3D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9DEC2; --olive:#2F5233; --olive-dark:#1E3823;
+    --carrot:#D97D3D; --carrot-dark:#B5601F; --ink:#332B1F;
+    --sage:#E7EFD9; --sage-line:#C9D9B4; --cream-card:#FFFDF6;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Archivo',sans-serif;font-size:16px;line-height:1.5;}
+  h1,h2,h3,.display{font-family:'Fraunces',serif;letter-spacing:-0.01em;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  *:focus-visible{outline:3px solid var(--carrot);outline-offset:2px;border-radius:2px;}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px max(6vw, calc((100% - 1500px)/2));border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:40;transition:box-shadow .25s ease;}
+  .header-right{display:flex;align-items:center;gap:18px;}
+  .header-stat{display:flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:600;color:#56503f;white-space:nowrap;}
+  .header-stat strong{font-family:'Fraunces',serif;font-style:italic;color:var(--olive);}
+  @media (max-width:900px){.header-stat{display:none;}}
+  header.scrolled{box-shadow:0 6px 18px rgba(30,56,35,0.18);}
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:10px;}
+  .logo svg{width:28px;height:28px;}
+  nav{display:flex;gap:28px;font-weight:600;font-size:0.95rem;}
+  nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px;transition:border-color .2s;}
+  nav a:hover, nav a:focus-visible{border-color:var(--carrot);}
+
+  /* ===== SIGNATURE MARQUEE ===== */
+  .marquee{overflow:hidden;background:var(--olive-dark);border-bottom:2px solid var(--ink);white-space:nowrap;}
+  .marquee-track{display:inline-flex;animation:marquee-scroll 85s linear infinite;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+  .marquee-track span{color:var(--paper);font-family:'Fraunces',serif;font-style:italic;font-size:0.95rem;padding:14px 26px;display:inline-flex;align-items:center;gap:10px;opacity:0.92;}
+  .marquee-track span::after{content:"✦";color:var(--carrot);margin-left:26px;font-size:0.7rem;}
+  @keyframes marquee-scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.marquee-track{animation:none;}}
+
+  /* ===== REVEAL ON SCROLL ===== */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  /* ===== HOW IT WORKS ===== */
+  .how{padding:54px max(6vw, calc((100% - 1500px)/2)) 10px;}
+  .how-head{max-width:520px;margin-bottom:30px;}
+  .how-head .eyebrow-sm{text-transform:uppercase;letter-spacing:0.14em;font-size:0.72rem;font-weight:700;color:var(--carrot-dark);display:block;margin-bottom:8px;}
+  .how-head h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 8px;font-weight:600;}
+  .how-head p{color:#4b4636;margin:0;font-size:0.95rem;}
+  .how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .how-step{background:var(--cream-card);border:2px solid var(--ink);border-radius:6px;padding:22px 20px;position:relative;}
+  .how-step .step-num{font-family:'Fraunces',serif;font-style:italic;font-size:1.6rem;color:var(--carrot);display:block;margin-bottom:10px;}
+  .how-step h3{font-size:1.05rem;margin:0 0 8px;font-weight:600;}
+  .how-step p{font-size:0.86rem;color:#56503f;margin:0;}
+  @media (max-width:780px){.how-steps{grid-template-columns:1fr;}}
+
+  /* ===== MACRO PROPORTION BAR ===== */
+  .macro-bar-wrap{margin-bottom:10px;}
+  .macro-bar{display:flex;height:9px;border-radius:5px;overflow:hidden;border:1px solid var(--ink);background:var(--sage);}
+  .macro-bar .seg-p{background:var(--carrot);}
+  .macro-bar .seg-c{background:var(--olive);}
+  .macro-bar .seg-f{background:#A8855C;}
+  .macro-legend{display:flex;gap:12px;margin-top:5px;font-size:0.66rem;font-weight:600;color:#6b6552;flex-wrap:wrap;}
+  .macro-legend span{display:inline-flex;align-items:center;gap:4px;}
+  .macro-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .macro-legend .i-p{background:var(--carrot);} .macro-legend .i-c{background:var(--olive);} .macro-legend .i-f{background:#A8855C;}
+
+  .hero{padding:70px max(6vw, calc((100% - 1500px)/2)) 50px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;border-bottom:2px dashed var(--sage-line);}
+  .hero-board{background:var(--olive);color:var(--paper);padding:44px 40px;border-radius:4px;position:relative;box-shadow:0 14px 0 -6px rgba(0,0,0,0.08);transform:rotate(-0.6deg);}
+  .hero-board .eyebrow{text-transform:uppercase;letter-spacing:0.18em;font-size:0.75rem;color:var(--carrot);font-weight:700;margin-bottom:14px;display:block;}
+  .hero-board h1{font-size:clamp(2.2rem,4.6vw,3.3rem);line-height:1.05;margin:0 0 16px;font-weight:600;}
+  .hero-board h1 em{font-style:italic;color:var(--carrot);}
+  .hero-board p{font-size:1rem;max-width:480px;color:#E7E5D6;margin:0 0 24px;}
+  .pin{position:absolute;width:14px;height:14px;background:var(--carrot);border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,0.3);}
+  .pin.tl{top:14px;left:14px;} .pin.tr{top:14px;right:14px;}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--carrot);color:var(--olive-dark);font-weight:700;padding:12px 22px;border-radius:3px;text-decoration:none;border:2px solid var(--ink);transition:transform .15s ease;cursor:pointer;font-family:'Archivo',sans-serif;font-size:0.95rem;}
+  .btn:hover{transform:translate(-2px,-2px);}
+  .btn-small{font-size:0.82rem;padding:8px 14px;background:var(--paper);color:var(--ink);}
+  .btn-small:hover{background:var(--carrot);}
+  .btn-outline{background:transparent;color:var(--olive);border:2px solid var(--ink);}
+  .btn-outline:hover{background:var(--olive);color:var(--paper);}
+
+  .hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .hero-visual .crop{background:var(--sage);border:2px solid var(--ink);border-radius:4px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.4rem;}
+  .hero-visual .crop:nth-child(2){aspect-ratio:1/1.5;align-self:start;}
+  .hero-visual .crop:nth-child(3){aspect-ratio:1/1.5;align-self:end;}
+
+  .reco-banner{margin:30px max(6vw, calc((100% - 1500px)/2)) 0;background:var(--cream-card);border:2px solid var(--ink);border-radius:6px;padding:16px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .reco-banner .reco-text{font-size:0.92rem;}
+  .reco-banner .reco-text strong{font-family:'Fraunces',serif;font-style:italic;}
+  .electrolyte-tip{margin-top:6px;font-size:0.86rem;display:block;}
+  .reco-banner button{background:transparent;border:2px solid var(--ink);border-radius:30px;padding:6px 14px;font-weight:600;font-size:0.8rem;cursor:pointer;}
+  .reco-banner button:hover{background:var(--sage);}
+
+  .filter-row{padding:30px max(6vw, calc((100% - 1500px)/2)) 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .filter-row .label{font-weight:700;text-transform:uppercase;font-size:0.72rem;letter-spacing:0.12em;margin-right:6px;color:#6b6552;}
+  .pill{font-family:'Archivo',sans-serif;font-weight:600;font-size:0.85rem;padding:7px 15px;border-radius:30px;border:2px solid var(--ink);background:var(--cream-card);cursor:pointer;transition:all .15s ease;}
+  .pill[aria-pressed="true"]{background:var(--olive);color:var(--paper);border-color:var(--olive);}
+  .pill:hover{transform:translateY(-1px);}
+
+  .grid{padding:36px max(6vw, calc((100% - 1500px)/2)) 90px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px;}
+  .card{background:var(--cream-card);border:2px solid var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s ease;position:relative;}
+  .card.recommended{border-color:var(--carrot-dark);box-shadow:0 0 0 3px var(--carrot);}
+  .match-badge{position:absolute;top:-2px;left:18px;background:var(--carrot);color:var(--olive-dark);font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:5px 10px;border:2px solid var(--ink);border-top:none;border-radius:0 0 6px 6px;z-index:2;}
+  .card-top{background:var(--sage);padding:22px 20px 16px;border-bottom:2px solid var(--ink);position:relative;}
+  .card-emoji{font-size:2.2rem;display:block;margin-bottom:6px;}
+  .card-tag{position:absolute;top:14px;right:14px;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;background:var(--carrot);color:var(--olive-dark);padding:4px 9px;border-radius:20px;border:1px solid var(--ink);}
+  .card-top h3{font-size:1.28rem;margin:0 0 6px;font-weight:600;}
+  .card-meta{font-size:0.8rem;color:#6b6552;font-weight:600;display:flex;gap:12px;flex-wrap:wrap;}
+  .card-method{display:inline-block;margin-top:8px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--olive);background:var(--paper);border:1px solid var(--ink);padding:3px 9px;border-radius:20px;}
+  .method-note{font-size:0.78rem;color:#56503f;margin-top:7px;font-style:italic;}
+  .card-timing{font-size:0.76rem;color:#6b6552;margin-top:6px;}
+  .card-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column;}
+
+  .macro-box{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--paper);border:1.5px solid var(--ink);border-radius:5px;padding:10px;margin-bottom:14px;text-align:center;}
+  .macro-box div{font-size:0.95rem;font-weight:700;}
+  .macro-box span{display:block;font-size:0.62rem;font-weight:600;text-transform:uppercase;color:#6b6552;letter-spacing:0.04em;}
+
+  .ticket{background:repeating-linear-gradient(var(--paper) 0 1px, transparent 1px 22px);border:1.5px dashed var(--sage-line);border-radius:3px;padding:10px 12px;margin-bottom:14px;font-size:0.85rem;}
+  .ticket strong{display:block;font-family:'Fraunces',serif;font-style:italic;font-size:0.92rem;margin-bottom:6px;color:var(--olive);}
+  .ticket ul{margin:0;padding-left:18px;}
+  .ticket li{margin-bottom:2px;}
+  .steps{font-size:0.85rem;margin:0 0 14px;padding-left:18px;}
+  .steps li{margin-bottom:5px;}
+
+  details.customize{border:1.5px solid var(--sage-line);border-radius:5px;margin-bottom:14px;background:#fbfaf3;}
+  details.customize > summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:0.85rem;color:var(--olive);list-style:none;display:flex;align-items:center;gap:6px;}
+  details.customize > summary::before{content:"⚙";}
+  .customize-inner{padding:0 12px 14px;font-size:0.82rem;}
+  .ing-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
+  .ing-row label{flex:1;min-width:90px;display:flex;align-items:center;gap:5px;}
+  .ing-row input[type="number"]{width:58px;padding:3px 5px;border:1px solid var(--sage-line);border-radius:3px;font-size:0.8rem;}
+  .ing-row select.ing-swap{padding:3px 5px;border:1px solid var(--sage-line);border-radius:3px;font-size:0.78rem;}
+  .ing-row .unit{font-size:0.72rem;color:#8a8468;width:18px;}
+  .ing-remove{background:none;border:none;color:#a14a26;cursor:pointer;font-size:0.85rem;padding:0 4px;}
+  .add-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center;}
+  .add-row select, .add-row input[type="number"]{padding:4px 6px;border:1px solid var(--sage-line);border-radius:3px;font-size:0.78rem;}
+  .add-row input[type="number"]{width:60px;}
+  .mini-btn{background:var(--olive);color:var(--paper);border:none;border-radius:4px;padding:4px 10px;font-size:0.76rem;font-weight:600;cursor:pointer;}
+  .mini-btn:hover{background:var(--olive-dark);}
+  .boost-box{margin-top:10px;padding-top:10px;border-top:1px dashed var(--sage-line);}
+  .boost-box .boost-label{font-weight:700;font-size:0.78rem;display:block;margin-bottom:6px;}
+  .boost-inputs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .boost-inputs label{font-size:0.74rem;display:flex;flex-direction:column;gap:2px;}
+  .boost-inputs input{width:54px;padding:3px 5px;border:1px solid var(--sage-line);border-radius:3px;}
+  .recalc-btn{margin-top:10px;width:100%;background:var(--carrot);border:2px solid var(--ink);border-radius:4px;padding:7px;font-weight:700;font-size:0.82rem;cursor:pointer;}
+  .recalc-btn:hover{background:var(--carrot-dark);}
+  .live-macros{margin-top:10px;font-size:0.8rem;font-weight:700;background:var(--sage);border-radius:4px;padding:8px;text-align:center;display:none;}
+  .live-macros.show{display:block;}
+  .negligible-note{font-size:0.68rem;color:#8a8468;margin-top:6px;}
+
+  .card-foot{display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:#6b6552;border-top:1px solid var(--sage-line);padding-top:10px;font-weight:600;margin-top:auto;}
+
+  footer{background:var(--olive-dark);color:#cfd0bd;padding:46px max(6vw, calc((100% - 1500px)/2));text-align:center;font-size:0.9rem;}
+  footer .display{color:var(--paper);font-size:1.3rem;margin-bottom:10px;}
+
+  .grow{background:var(--sage);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:56px max(6vw, calc((100% - 1500px)/2));display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;}
+  .grow h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin:0 0 14px;font-weight:600;}
+  .grow p{color:#4b4636;max-width:440px;margin:0 0 20px;}
+  .grow-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .grow-card{background:var(--cream-card);border:2px solid var(--ink);border-radius:6px;padding:24px;}
+  .grow-card ul{margin:0;padding-left:20px;}
+  .grow-card li{margin-bottom:8px;}
+  .grow-card .display{font-size:1.05rem;margin-bottom:10px;}
+
+  .card.more{align-items:center;justify-content:center;text-align:center;background:var(--sage);border-style:dashed;}
+  .card.more .card-body{justify-content:center;align-items:center;text-align:center;}
+  .card.more .emoji-big{font-size:2.4rem;margin-bottom:10px;}
+
+  .modal-overlay{position:fixed;inset:0;background:rgba(38,48,28,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:60;opacity:0;transition:opacity .25s ease;}
+  .modal-overlay.open{display:flex;opacity:1;}
+  .modal{background:var(--cream-card);border:2px solid var(--ink);border-radius:8px;max-width:460px;width:100%;padding:30px;position:relative;box-shadow:8px 10px 0 var(--olive-dark);transform:scale(0.94) translateY(8px);transition:transform .25s ease;}
+  .modal-overlay.open .modal{transform:scale(1) translateY(0);}
+  @media (prefers-reduced-motion: reduce){.modal-overlay,.modal{transition:none;}}
+  .modal h3{margin:0 0 8px;font-size:1.4rem;}
+  .modal p{color:#4b4636;margin:0 0 20px;font-size:0.9rem;}
+  .modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--ink);line-height:1;}
+  .donate-options{display:flex;flex-direction:column;gap:10px;}
+  .donate-options a{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--ink);border-radius:5px;padding:11px 15px;text-decoration:none;font-weight:600;font-size:0.9rem;background:var(--paper);}
+  .donate-options a:hover{background:var(--carrot);}
+  .modal-note{margin-top:16px;font-size:0.76rem;color:#8a8468;}
+
+  .quiz-modal{max-width:540px;}
+  .quiz-eyebrow{text-transform:uppercase;letter-spacing:0.14em;font-size:0.7rem;font-weight:700;color:var(--carrot-dark);display:block;margin-bottom:6px;}
+  .quiz-step{display:none;} .quiz-step.active{display:block;}
+  .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:8px;}
+  .quiz-option{border:2px solid var(--ink);border-radius:6px;background:var(--paper);padding:14px 12px;text-align:left;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:600;font-size:0.88rem;display:flex;flex-direction:column;gap:3px;}
+  .quiz-option span.icon{font-size:1.4rem;}
+  .quiz-option span.sub{font-weight:400;font-size:0.74rem;color:#6b6552;}
+  .quiz-option:hover{background:var(--sage);}
+  .quiz-option.selected{background:var(--olive);color:var(--paper);border-color:var(--olive);}
+  .quiz-option.selected span.sub{color:#cfd9c2;}
+  .quiz-progress{display:flex;gap:6px;margin-bottom:16px;}
+  .quiz-progress span{height:5px;flex:1;background:var(--sage-line);border-radius:3px;}
+  .quiz-progress span.done{background:var(--olive);}
+  .quiz-skip{margin-top:12px;text-align:center;}
+  .quiz-skip button{background:none;border:none;text-decoration:underline;cursor:pointer;font-size:0.82rem;color:#6b6552;font-family:'Archivo',sans-serif;}
+  .quiz-back{margin-top:12px;background:none;border:none;font-weight:600;font-size:0.82rem;cursor:pointer;color:var(--ink);font-family:'Archivo',sans-serif;}
+  .heat-toggle{margin-top:8px;padding-top:12px;border-top:1px dashed var(--sage-line);}
+  .heat-label{display:block;font-size:0.82rem;font-weight:600;margin-bottom:7px;}
+  .heat-buttons{display:flex;gap:8px;}
+  .heat-btn{flex:1;border:2px solid var(--ink);border-radius:30px;background:var(--paper);padding:7px 12px;font-weight:600;font-size:0.82rem;cursor:pointer;font-family:'Archivo',sans-serif;}
+  .heat-btn:hover{background:var(--sage);}
+  .heat-btn.selected{background:var(--carrot);}
+
+  @media (max-width:780px){
+    .grow{grid-template-columns:1fr;} .hero{grid-template-columns:1fr;padding-top:46px;} .hero-visual{display:none;}
+    header{padding:16px 5vw;flex-wrap:wrap;gap:10px;} nav{gap:14px;font-size:0.8rem;}
+    .quiz-options{grid-template-columns:1fr;} .macro-box{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C9 7 7 10 7 13.5C7 16.5 9.2 19 12 19C14.8 19 17 16.5 17 13.5C17 10 15 7 12 3Z" stroke="#3A4A2E" stroke-width="1.6"/><path d="M12 19V22" stroke="#3A4A2E" stroke-width="1.6"/></svg>
+    The Good Crate
+  </div>
+  <nav>
+    <a href="#recipes">Recipes</a>
+    <a href="#grow">Growing the Crate</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="header-right">
+    <span class="header-stat"><strong>20</strong> recipes · <strong>100%</strong> raw olive oil</span>
+    <button class="btn btn-small" id="reopenQuiz">My workout ↻</button>
+    <button class="btn btn-small" id="openDonate">Buy me a carrot 🥕</button>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Olive oil's fat stays stable when heated, but its polyphenols break down — that's why it's added raw, after cooking</span><span>Boiled potatoes that cool down form resistant starch, a fiber that feeds gut bacteria and blunts blood sugar spikes</span><span>Research shows the post-workout protein window is hours wide, not minutes — total daily protein matters more than timing it perfectly</span><span>Rice is reserved for the meal right before training, when fast-digesting carbs matter most</span><span>Boiling and grilling skip the added fat that pan-frying needs — gentler on digestion close to a workout</span><span>Sweating in heat increases sodium and potassium loss — electrolytes matter as much as water does</span><span>Olive oil's fat stays stable when heated, but its polyphenols break down — that's why it's added raw, after cooking</span><span>Boiled potatoes that cool down form resistant starch, a fiber that feeds gut bacteria and blunts blood sugar spikes</span><span>Research shows the post-workout protein window is hours wide, not minutes — total daily protein matters more than timing it perfectly</span><span>Rice is reserved for the meal right before training, when fast-digesting carbs matter most</span><span>Boiling and grilling skip the added fat that pan-frying needs — gentler on digestion close to a workout</span><span>Sweating in heat increases sodium and potassium loss — electrolytes matter as much as water does</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-board">
+    <span class="pin tl" aria-hidden="true"></span>
+    <span class="pin tr" aria-hidden="true"></span>
+    <span class="eyebrow">Fuel sheet · macros included</span>
+    <h1>Real food,<br>built to <em>perform</em>.</h1>
+    <p>High-protein meals with full macros listed — grilled, boiled, and cooked in balance, with potatoes over quinoa, real fish like bluefin tuna, sea bream, and sea bass, and olive oil only ever used raw. Flavor comes from yogurt marinades and sauces, not mayo, ketchup, or anything else from a bottle. Customize every plate to fit your macros.</p>
+    <a class="btn" href="#recipes">Browse the crate ↓</a>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="crop">🥔</div>
+    <div class="crop">🐟</div>
+    <div class="crop">🥚</div>
+  </div>
+</section>
+
+<section class="how reveal">
+  <div class="how-head">
+    <span class="eyebrow-sm">How the crate works</span>
+    <h2>Three steps, then eat.</h2>
+    <p>No accounts, no tracking app. Answer two quick questions and every plate on the page tells you why it's cooked the way it is — and what's actually in it.</p>
+  </div>
+  <div class="how-steps">
+    <div class="how-step">
+      <span class="step-num">1</span>
+      <h3>Tell it your training</h3>
+      <p>When you're training today and what kind of session it is — the quiz pops up the moment you land here.</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">2</span>
+      <h3>Get matched plates</h3>
+      <p>Recipes that fit your timing and session get pulled to the top and marked "Best match," with their macros shown upfront.</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">3</span>
+      <h3>Dial in your macros</h3>
+      <p>Swap the protein, change a quantity, or add ingredients — the macro panel recalculates live, right on the card.</p>
+    </div>
+  </div>
+</section>
+
+<div class="reco-banner" id="recoBanner" style="display:none;">
+  <div class="reco-text" id="recoText"></div>
+  <button id="changeAnswers">Change my answers</button>
+</div>
+
+<div class="filter-row" id="recipes">
+  <span class="label">Filter:</span>
+  <button class="pill" data-filter="all" aria-pressed="true">All</button>
+  <button class="pill" data-filter="breakfast" aria-pressed="false">Breakfast</button>
+  <button class="pill" data-filter="lunch" aria-pressed="false">Lunch</button>
+  <button class="pill" data-filter="dinner" aria-pressed="false">Dinner</button>
+  <button class="pill" data-filter="snack" aria-pressed="false">Snack</button>
+  <button class="pill" data-filter="grilled" aria-pressed="false">Grilled</button>
+  <button class="pill" data-filter="boiled" aria-pressed="false">Boiled</button>
+  <button class="pill" data-filter="cooked" aria-pressed="false">Cooked</button>
+  <button class="pill" data-filter="intra-workout" aria-pressed="false">Intra-Workout</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<section class="grow reveal" id="grow">
+  <div>
+    <h2>This crate is always growing.</h2>
+    <p>The Good Crate stays free, always. Got a training goal or cuisine you wish was here? Tell me and it goes on the list for the next update.</p>
+    <div class="grow-actions">
+      <a class="btn" href="mailto:hello@thegoodcrate.example?subject=Recipe%20request">Suggest a recipe</a>
+      <button class="btn btn-outline" id="openDonate2">Support the next batch</button>
+    </div>
+  </div>
+  <div class="grow-card">
+    <div class="display">On the cutting board next</div>
+    <ul>
+      <li>Endurance-fuel rice & buckwheat bowls</li>
+      <li>Bulking-friendly calorie-dense meals</li>
+      <li>Quick gut-friendly post-training dinners</li>
+      <li>Travel-friendly meal-prep tubs</li>
+    </ul>
+  </div>
+</section>
+
+<div class="modal-overlay" id="donateOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <button class="modal-close" id="closeDonate" aria-label="Close">×</button>
+    <h3 id="donateTitle">Support The Good Crate</h3>
+    <p>Every recipe here stays free, no ads, no paywall. If one of these became a regular in your kitchen, a small donation helps fund the next batch of recipes, testing, and photography.</p>
+    <div class="donate-options">
+      <a href="https://revolut.me/yourusername" target="_blank" rel="noopener">Donate via Revolut <span>→</span></a>
+    </div>
+    <p class="modal-note">Replace "yourusername" in the Revolut link with your actual Revolut tag.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="quizOverlay">
+  <div class="modal quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <button class="modal-close" id="closeQuiz" aria-label="Close">×</button>
+    <div class="quiz-progress"><span id="prog1"></span><span id="prog2"></span></div>
+
+    <div class="quiz-step active" id="quizStep1">
+      <span class="quiz-eyebrow">Step 1 of 2</span>
+      <h3 id="quizTitle">When are you training today?</h3>
+      <p>This decides whether you need quick fuel or a slower, gut-friendly meal.</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-timing="early-morning"><span class="icon">🌃</span>Early morning<span class="sub">Before sunrise / fasted</span></button>
+        <button class="quiz-option" data-timing="morning"><span class="icon">🌅</span>Morning<span class="sub">Before midday</span></button>
+        <button class="quiz-option" data-timing="afternoon"><span class="icon">☀️</span>Afternoon<span class="sub">Midday – 5pm</span></button>
+        <button class="quiz-option" data-timing="evening"><span class="icon">🌙</span>Evening<span class="sub">After 5pm</span></button>
+        <button class="quiz-option" data-timing="rest"><span class="icon">🛌</span>Rest day<span class="sub">No training today</span></button>
+      </div>
+    </div>
+
+    <div class="quiz-step" id="quizStep2">
+      <span class="quiz-eyebrow">Step 2 of 2</span>
+      <h3>What kind of session is it?</h3>
+      <p>Strength wants more protein. Endurance and cardio want more fast carbs.</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-workout="strength"><span class="icon">🏋️</span>Strength<span class="sub">Lifting, hypertrophy</span></button>
+        <button class="quiz-option" data-workout="cardio"><span class="icon">🏃</span>Cardio<span class="sub">Running, cycling</span></button>
+        <button class="quiz-option" data-workout="hiit"><span class="icon">⚡</span>HIIT<span class="sub">Short, intense intervals</span></button>
+        <button class="quiz-option" data-workout="recovery"><span class="icon">🧘</span>Recovery<span class="sub">Mobility, rest, low-key</span></button>
+      </div>
+      <div class="heat-toggle">
+        <span class="heat-label">Training somewhere hot, humid, or in direct sun?</span>
+        <div class="heat-buttons">
+          <button class="heat-btn" id="heatYes" data-heat="yes">☀️ Yes</button>
+          <button class="heat-btn" id="heatNo" data-heat="no">❄️ No</button>
+        </div>
+      </div>
+      <button class="quiz-back" id="quizBack">← Back</button>
+    </div>
+
+    <div class="quiz-skip"><button id="skipQuiz">Skip — just show me everything</button></div>
+  </div>
+</div>
+
+<footer id="about">
+  <div class="display">The Good Crate</div>
+  <p>Cooked up for people who train hard and still want dinner to be simple. No accounts, no ads — just food that fuels.</p>
+</footer>
+
+<script>
+/* ===================== MACRO DATABASE =====================
+   per100: values per 100g or 100ml. perUnit: values per single piece/slice/tbsp.
+   Seasonings (salt, pepper, herbs, lemon juice, garlic, chili) are treated as
+   negligible (0 macros) and are not tracked individually. */
+const macroDB = {
+  chicken_breast:   {per100:{cal:165,p:31,c:0,f:3.6}, label:"Chicken breast"},
+  turkey_breast:    {per100:{cal:157,p:29,c:0,f:3.2}, label:"Turkey breast"},
+  bluefin_tuna:     {per100:{cal:144,p:23,c:0,f:4.9}, label:"Bluefin tuna"},
+  sea_bream:        {per100:{cal:96, p:18, c:0, f:2}, label:"Sea bream"},
+  sea_bass:         {per100:{cal:97, p:18, c:0, f:2}, label:"Sea bass"},
+  shrimp:           {per100:{cal:99, p:24,c:0.2,f:0.3}, label:"Shrimp"},
+  lean_beef:        {per100:{cal:187,p:27,c:0,f:8}, label:"Lean beef"},
+  boiled_potato:    {per100:{cal:87, p:1.9,c:20,f:0.1}, label:"Boiled potato"},
+  baked_potato:     {per100:{cal:93, p:2.1,c:21,f:0.1}, label:"Baked potato"},
+  sweet_potato_boiled: {per100:{cal:86, p:1.6,c:20,f:0.1}, label:"Boiled sweet potato"},
+  rice_cooked:      {per100:{cal:130,p:2.7,c:28,f:0.3}, label:"Cooked white rice"},
+  spinach:          {per100:{cal:23, p:2.9,c:3.6,f:0.4}, label:"Spinach"},
+  swiss_chard:      {per100:{cal:19, p:1.8,c:3.7,f:0.2}, label:"Swiss chard"},
+  bell_pepper:      {per100:{cal:31, p:1,  c:6,  f:0.3}, label:"Bell pepper"},
+  carrot:           {per100:{cal:41, p:0.9,c:10, f:0.2}, label:"Carrot"},
+  zucchini:         {per100:{cal:17, p:1.2,c:3.1,f:0.3}, label:"Zucchini"},
+  tomato:           {per100:{cal:18, p:0.9,c:3.9,f:0.2}, label:"Tomato"},
+  cucumber:         {per100:{cal:15, p:0.7,c:3.6,f:0.1}, label:"Cucumber"},
+  avocado:          {per100:{cal:160,p:2,  c:8.5,f:14.7}, label:"Avocado"},
+  greek_yogurt:     {per100:{cal:59, p:10, c:3.6,f:0.4}, label:"Greek yogurt"},
+  berries:          {per100:{cal:50, p:0.9,c:12, f:0.3}, label:"Mixed berries"},
+  lentils_cooked:   {per100:{cal:116,p:9,  c:20, f:0.4}, label:"Cooked lentils"},
+  chickpeas:        {per100:{cal:164,p:8.9,c:27, f:2.6}, label:"Chickpeas"},
+  white_beans:      {per100:{cal:127,p:8.7,c:23, f:0.5}, label:"White beans"},
+  edamame:          {per100:{cal:121,p:11, c:9,  f:5}, label:"Edamame"},
+  oats:             {per100:{cal:389,p:13, c:67, f:7}, label:"Dry oats"},
+  olive_oil:        {perUnit:{cal:119,p:0,c:0,f:13.5}, unitG:14, label:"Olive oil (1 tbsp, raw)"},
+  egg:              {perUnit:{cal:78,p:6.3,c:0.6,f:5.3}, unitG:50, label:"Egg"},
+  egg_white:        {perUnit:{cal:17,p:3.6,c:0.2,f:0.05}, unitG:33, label:"Egg white"},
+  banana:           {perUnit:{cal:105,p:1.3,c:27,f:0.4}, unitG:120, label:"Banana"},
+  apple:            {perUnit:{cal:95,p:0.5,c:25,f:0.3}, unitG:180, label:"Apple"},
+  dates:            {perUnit:{cal:23,p:0.2,c:6,f:0}, unitG:8, label:"Medjool date"},
+  raw_honey:        {perUnit:{cal:64,p:0.1,c:17.3,f:0}, unitG:21, label:"Raw honey (1 tbsp)"},
+  maple_syrup:      {perUnit:{cal:52,p:0,c:13.4,f:0}, unitG:20, label:"Maple syrup (1 tbsp)"},
+  wholewheat_bread: {perUnit:{cal:60,p:3,c:10,f:1}, unitG:30, label:"Wholewheat bread (slice, ~200kcal/100g)"},
+  turkey_salami:    {perUnit:{cal:15,p:2,c:0.2,f:0.6}, unitG:10, label:"Turkey salami (slice)"},
+  chicken_salami:   {perUnit:{cal:14,p:2.1,c:0.2,f:0.5}, unitG:10, label:"Chicken salami (slice)"},
+  cheese_slice:     {perUnit:{cal:34,p:2.4,c:0.2,f:2.6}, unitG:12, label:"Cheese (thin slice, ~12g)"}
+};
+
+function macroForItem(item){
+  const data = macroDB[item.dbKey];
+  if(!data) return {cal:0,p:0,c:0,f:0};
+  if(data.perUnit){
+    const n = item.qty;
+    return {cal:data.perUnit.cal*n, p:data.perUnit.p*n, c:data.perUnit.c*n, f:data.perUnit.f*n};
+  }
+  const factor = item.qty/100;
+  return {cal:data.per100.cal*factor, p:data.per100.p*factor, c:data.per100.c*factor, f:data.per100.f*factor};
+}
+
+/* Curated healthy add-on list for the customizer. Rice only offered when
+   the recipe is flagged allowRice (fast-digesting, pre-training meals). */
+const addOnList = [
+  {key:'boiled_potato', unit:'g', step:25, def:100},
+  {key:'baked_potato', unit:'g', step:25, def:100},
+  {key:'egg', unit:'piece', step:1, def:1},
+  {key:'egg_white', unit:'piece', step:1, def:1},
+  {key:'spinach', unit:'g', step:20, def:50},
+  {key:'bell_pepper', unit:'g', step:20, def:50},
+  {key:'carrot', unit:'g', step:20, def:50},
+  {key:'zucchini', unit:'g', step:20, def:50},
+  {key:'tomato', unit:'g', step:20, def:50},
+  {key:'cucumber', unit:'g', step:20, def:50},
+  {key:'avocado', unit:'g', step:20, def:40},
+  {key:'greek_yogurt', unit:'g', step:25, def:100},
+  {key:'chickpeas', unit:'g', step:25, def:75},
+  {key:'white_beans', unit:'g', step:25, def:75},
+  {key:'lentils_cooked', unit:'g', step:25, def:75},
+  {key:'edamame', unit:'g', step:25, def:50},
+  {key:'banana', unit:'piece', step:1, def:1},
+  {key:'dates', unit:'piece', step:1, def:2},
+  {key:'oats', unit:'g', step:10, def:40},
+  {key:'wholewheat_bread', unit:'piece', step:1, def:1},
+  {key:'turkey_salami', unit:'piece', step:1, def:1},
+  {key:'chicken_salami', unit:'piece', step:1, def:1},
+  {key:'cheese_slice', unit:'piece', step:1, def:1},
+  {key:'olive_oil', unit:'piece', step:1, def:1},
+  {key:'bluefin_tuna', unit:'g', step:25, def:100},
+  {key:'chicken_breast', unit:'g', step:25, def:100},
+  {key:'turkey_breast', unit:'g', step:25, def:100},
+  {key:'shrimp', unit:'g', step:25, def:100},
+  {key:'lean_beef', unit:'g', step:25, def:100},
+  {key:'sea_bream', unit:'g', step:25, def:100},
+  {key:'sea_bass', unit:'g', step:25, def:100},
+  {key:'swiss_chard', unit:'g', step:20, def:50},
+  {key:'sweet_potato_boiled', unit:'g', step:25, def:100},
+  {key:'berries', unit:'g', step:20, def:50},
+  {key:'apple', unit:'piece', step:1, def:1},
+  {key:'raw_honey', unit:'piece', step:1, def:1},
+  {key:'maple_syrup', unit:'piece', step:1, def:1}
+];
+const RICE_KEY = {key:'rice_cooked', unit:'g', step:25, def:100};
+
+/* ===================== RECIPES ===================== */
+/* method: Grilled | Boiled | Cooked. methodNote: short reason for that method.
+   ingredients: {id,label,dbKey,qty,unit,swappable?} — swappable marks the
+   center protein as interchangeable between chicken/turkey/bluefin tuna.
+   allowRice: true only for fast-digesting pre-training meals. */
+const recipes = [
+  {
+    id:1, name:"Grilled Chicken & Charred Veg Plate", emoji:"🍗", tag:"Lunch", cats:["lunch"],
+    method:"Grilled", methodCat:"grilled",
+    methodNote:"Grilled hot and fast after a yogurt marinade — the mild lactic acid tenderizes the chicken without the toughening risk of a lemon or vinegar marinade. Greens and potato keep this a proper lunch, not just a protein plate.",
+    timing:["afternoon","evening"], workout:["strength","hiit"], time:"30 min (+20 min marinating)", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Chicken breast',dbKey:'chicken_breast',qty:180,unit:'g',swappable:true},
+      {id:'p2',label:'Greek yogurt (marinade)',dbKey:'greek_yogurt',qty:80,unit:'g'},
+      {id:'p3',label:'Boiled potatoes',dbKey:'boiled_potato',qty:180,unit:'g'},
+      {id:'p4',label:'Spinach',dbKey:'spinach',qty:150,unit:'g'},
+      {id:'p5',label:'Bell pepper',dbKey:'bell_pepper',qty:80,unit:'g'},
+      {id:'p6',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Mix Greek yogurt with garlic, paprika, lemon zest, and a pinch of salt; coat the chicken and let it sit 20 min (or overnight in the fridge).",
+      "Boil potato chunks 12–15 min until fork-tender; drain.",
+      "Grill the marinated chicken dry 6–7 min per side until 165°F (74°C) internal — the yogurt forms a light, flavorful crust.",
+      "Grill the bell pepper alongside, 3–4 min per side; wilt the spinach in a dry, hot pan with a splash of water, 2 min.",
+      "Plate everything and drizzle raw olive oil over the top just before eating."
+    ]
+  },
+  {
+    id:2, name:"Grilled Bluefin Tuna & Boiled Potatoes", emoji:"🐟", tag:"Dinner", cats:["dinner"],
+    method:"Grilled", methodCat:"grilled",
+    methodNote:"A quick, hot grill keeps tuna tender inside; potatoes are boiled for an easy-digesting side.",
+    timing:["evening"], workout:["recovery","cardio"], time:"20 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Bluefin tuna steak',dbKey:'bluefin_tuna',qty:150,unit:'g',swappable:true},
+      {id:'p2',label:'Boiled potatoes',dbKey:'boiled_potato',qty:250,unit:'g'},
+      {id:'p3',label:'Spinach',dbKey:'spinach',qty:60,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Boil potato chunks 12–15 min until tender; drain.",
+      "Season tuna and grill dry 2–3 min per side — it should stay pink in the center.",
+      "Wilt spinach quickly in a dry hot pan with a splash of water.",
+      "Plate tuna, potatoes, and spinach; finish with raw olive oil and lemon."
+    ]
+  },
+  {
+    id:3, name:"Grilled Turkey & Pepper Skewers, Baked Potato", emoji:"🍢", tag:"Dinner", cats:["dinner"],
+    method:"Grilled", methodCat:"grilled",
+    methodNote:"A cumin-spiced yogurt marinade keeps these skewers juicy on the grill; potato is baked tonight for a roastier side.",
+    timing:["afternoon","evening"], workout:["strength"], time:"35 min (+20 min marinating)", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Turkey breast, cubed',dbKey:'turkey_breast',qty:150,unit:'g',swappable:true},
+      {id:'p2',label:'Greek yogurt (marinade)',dbKey:'greek_yogurt',qty:80,unit:'g'},
+      {id:'p3',label:'Bell pepper',dbKey:'bell_pepper',qty:100,unit:'g'},
+      {id:'p4',label:'Baked potato',dbKey:'baked_potato',qty:200,unit:'g'},
+      {id:'p5',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Mix Greek yogurt with cumin, smoked paprika, garlic, and lemon juice; toss the turkey cubes in it and let sit 20 min.",
+      "Bake whole potato at 400°F (200°C) for 35–40 min until soft inside.",
+      "Thread the marinated turkey and pepper onto skewers; grill dry 8–10 min, turning often.",
+      "Split the baked potato open and drizzle raw olive oil over both potato and skewers."
+    ]
+  },
+  {
+    id:4, name:"Grilled Chicken Breakfast Plate", emoji:"🍳", tag:"Breakfast", cats:["breakfast"],
+    method:"Grilled", methodCat:"grilled",
+    methodNote:"Grilling keeps this lean and quick for an early start before training.",
+    timing:["early-morning","morning"], workout:["strength","cardio"], time:"20 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Chicken breast',dbKey:'chicken_breast',qty:120,unit:'g',swappable:true},
+      {id:'p2',label:'Egg',dbKey:'egg',qty:1,unit:'piece'},
+      {id:'p3',label:'Boiled potatoes',dbKey:'boiled_potato',qty:150,unit:'g'},
+      {id:'p4',label:'Spinach',dbKey:'spinach',qty:50,unit:'g'},
+      {id:'p5',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Boil potato chunks ahead of time; reheat in a dry pan.",
+      "Grill chicken dry 5–6 min per side; boil the egg 7–8 min alongside.",
+      "Wilt spinach in the same dry pan with a splash of water.",
+      "Plate everything, finishing with raw olive oil."
+    ]
+  },
+  {
+    id:5, name:"Grilled Shrimp & Lemon Plate", emoji:"🍤", tag:"Lunch", cats:["lunch"],
+    method:"Grilled", methodCat:"grilled",
+    methodNote:"Shrimp grills in minutes — high heat, no added fat needed. Abundant greens alongside the potato keep this lunch satisfying without going heavy on carbs.",
+    timing:["afternoon"], workout:["hiit","cardio"], time:"15 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Shrimp, peeled',dbKey:'shrimp',qty:250,unit:'g'},
+      {id:'p2',label:'Boiled potatoes',dbKey:'boiled_potato',qty:180,unit:'g'},
+      {id:'p3',label:'Spinach',dbKey:'spinach',qty:150,unit:'g'},
+      {id:'p4',label:'Cucumber',dbKey:'cucumber',qty:80,unit:'g'},
+      {id:'p5',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Boil potato chunks until tender; drain and cool slightly.",
+      "Grill shrimp dry, 2 min per side, until pink.",
+      "Wilt the spinach in a dry, hot pan with a splash of water, 2 min.",
+      "Toss potato and cucumber together, plate with the spinach and shrimp on top.",
+      "Finish with raw olive oil, lemon juice, salt, and pepper."
+    ]
+  },
+  {
+    id:6, name:"Grilled Turkey Patties & Mashed Potato", emoji:"🍔", tag:"Dinner", cats:["dinner"],
+    method:"Grilled", methodCat:"grilled",
+    methodNote:"Yogurt mixed into the patties keeps them moist on the grill; potato is boiled and mashed for an easy-digesting side.",
+    timing:["evening"], workout:["strength"], time:"30 min", serves:"2", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Ground turkey',dbKey:'turkey_breast',qty:300,unit:'g',swappable:true},
+      {id:'p2',label:'Greek yogurt (mixed into patties)',dbKey:'greek_yogurt',qty:60,unit:'g'},
+      {id:'p3',label:'Boiled potatoes',dbKey:'boiled_potato',qty:300,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, stirred into mash)',dbKey:'olive_oil',qty:2,unit:'piece'}
+    ],
+    steps:[
+      "Boil potato chunks 15 min until very soft; mash with a fork.",
+      "Mix turkey with Greek yogurt, garlic, and herbs; form into patties — the yogurt keeps lean turkey from drying out on the grill.",
+      "Grill the patties dry 4–5 min per side until cooked through.",
+      "Stir raw olive oil into the mash off the heat — never heat the oil itself.",
+      "Plate patties over the mash."
+    ]
+  },
+  {
+    id:7, name:"Boiled Egg & Potato Breakfast Bowl", emoji:"🥚", tag:"Breakfast", cats:["breakfast"],
+    method:"Boiled", methodCat:"boiled",
+    methodNote:"Boiling keeps both eggs and potatoes gentle on the gut for an early, fasted-leaning breakfast.",
+    timing:["early-morning","morning"], workout:["cardio","hiit"], time:"15 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Eggs',dbKey:'egg',qty:2,unit:'piece'},
+      {id:'p2',label:'Boiled potatoes',dbKey:'boiled_potato',qty:200,unit:'g'},
+      {id:'p3',label:'Spinach',dbKey:'spinach',qty:50,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Boil eggs 8 min for a firm yolk; boil potato chunks in a separate pot until tender.",
+      "Wilt spinach with a splash of water in a dry pan.",
+      "Combine everything in a bowl and drizzle with raw olive oil."
+    ]
+  },
+  {
+    id:8, name:"Boiled Chicken & Potato Recovery Bowl with Lemon-Dill Yogurt", emoji:"🍲", tag:"Dinner", cats:["dinner","recovery"],
+    method:"Boiled", methodCat:"boiled",
+    methodNote:"Boiling chicken (instead of grilling) keeps this an extra-gentle, easy-to-digest recovery meal — the yogurt sauce adds real flavor without any added fat for cooking.",
+    timing:["evening","rest"], workout:["recovery"], time:"30 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Chicken breast',dbKey:'chicken_breast',qty:150,unit:'g',swappable:true},
+      {id:'p2',label:'Boiled potatoes',dbKey:'boiled_potato',qty:250,unit:'g'},
+      {id:'p3',label:'Greek yogurt (lemon-dill sauce)',dbKey:'greek_yogurt',qty:80,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Poach chicken in simmering water with a bay leaf and peppercorns, 12–14 min, until just cooked through.",
+      "Boil potato chunks until tender in a separate pot.",
+      "Whisk Greek yogurt with lemon juice, chopped dill, garlic, and a pinch of salt for the sauce.",
+      "Shred or slice chicken, plate with potatoes, and spoon the yogurt sauce generously over the top.",
+      "Finish with raw olive oil."
+    ]
+  },
+  {
+    id:9, name:"Boiled Lentil & Vegetable Soup with Yogurt Swirl", emoji:"🥣", tag:"Dinner", cats:["dinner","vegan"],
+    method:"Boiled", methodCat:"boiled",
+    methodNote:"A fully boiled soup — high in soluble fiber and easy on the gut for rest-day evenings. A yogurt swirl on top adds richness without any added fat.",
+    timing:["evening","rest"], workout:["recovery"], time:"35 min", serves:"3", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Red lentils (dry, cooked)',dbKey:'lentils_cooked',qty:300,unit:'g'},
+      {id:'p2',label:'Carrot, diced',dbKey:'carrot',qty:80,unit:'g'},
+      {id:'p3',label:'Boiled potato, diced',dbKey:'boiled_potato',qty:150,unit:'g'},
+      {id:'p4',label:'Greek yogurt (swirled on top)',dbKey:'greek_yogurt',qty:60,unit:'g'},
+      {id:'p5',label:'Olive oil (raw, stirred in)',dbKey:'olive_oil',qty:2,unit:'piece'}
+    ],
+    steps:[
+      "Boil lentils, carrot, and potato together in vegetable broth for 20–25 min until soft.",
+      "Off the heat, stir in raw olive oil — this keeps its nutrients intact.",
+      "Season with cumin, smoked paprika, salt, and herbs to taste.",
+      "Ladle into bowls and swirl a spoonful of Greek yogurt into each one before serving."
+    ]
+  },
+  {
+    id:10, name:"Boiled Chickpea & Spinach Stew with Yogurt", emoji:"🫘", tag:"Dinner", cats:["dinner","vegan"],
+    method:"Boiled", methodCat:"boiled",
+    methodNote:"Boiled chickpeas and greens make a fiber-rich, gut-friendly plant dinner — finished with yogurt instead of a heavier sauce.",
+    timing:["evening","rest"], workout:["recovery"], time:"25 min", serves:"2", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Chickpeas, cooked',dbKey:'chickpeas',qty:300,unit:'g'},
+      {id:'p2',label:'Spinach',dbKey:'spinach',qty:100,unit:'g'},
+      {id:'p3',label:'Tomato',dbKey:'tomato',qty:100,unit:'g'},
+      {id:'p4',label:'Greek yogurt (finished on top)',dbKey:'greek_yogurt',qty:60,unit:'g'},
+      {id:'p5',label:'Olive oil (raw, stirred in)',dbKey:'olive_oil',qty:2,unit:'piece'}
+    ],
+    steps:[
+      "Simmer chickpeas and tomato together in a little water or broth with cumin and smoked paprika, 12–15 min.",
+      "Stir in spinach for the last 2 minutes, just to wilt.",
+      "Off the heat, finish with raw olive oil and season to taste.",
+      "Top each bowl with a generous spoonful of Greek yogurt before serving."
+    ]
+  },
+  {
+    id:11, name:"Boiled Bluefin Tuna, Potato & Greens Salad with Yogurt Dressing", emoji:"🐟", tag:"Lunch", cats:["lunch"],
+    method:"Boiled", methodCat:"boiled",
+    methodNote:"Poaching the tuna gently keeps it lean and easy to digest for a midday meal; potato and a generous bed of greens round it into a full lunch, not just a protein bowl.",
+    timing:["afternoon"], workout:["endurance","strength"], time:"20 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Bluefin tuna',dbKey:'bluefin_tuna',qty:180,unit:'g',swappable:true},
+      {id:'p2',label:'Boiled potatoes',dbKey:'boiled_potato',qty:180,unit:'g'},
+      {id:'p3',label:'Spinach',dbKey:'spinach',qty:150,unit:'g'},
+      {id:'p4',label:'White beans, cooked',dbKey:'white_beans',qty:100,unit:'g'},
+      {id:'p5',label:'Tomato',dbKey:'tomato',qty:80,unit:'g'},
+      {id:'p6',label:'Greek yogurt (dressing)',dbKey:'greek_yogurt',qty:60,unit:'g'},
+      {id:'p7',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Boil potato chunks until tender; drain.",
+      "Poach tuna in simmering water 4–5 min until just cooked; cool and flake.",
+      "Wilt the spinach briefly in a dry, hot pan with a splash of water, or use it raw as a bed for the salad.",
+      "Whisk Greek yogurt with lemon juice, chopped parsley, and a little garlic for the dressing.",
+      "Combine tuna, potatoes, white beans, and tomato over the spinach, then toss through the yogurt dressing.",
+      "Finish with raw olive oil, salt, and pepper."
+    ]
+  },
+  {
+    id:12, name:"Boiled Sea Bream with Swiss Chard & Potatoes", emoji:"🐠", tag:"Dinner", cats:["dinner"],
+    method:"Boiled", methodCat:"boiled",
+    methodNote:"Poaching sea bream gently keeps the delicate flesh from drying out — a classic Mediterranean way to cook lean white fish.",
+    timing:["evening","rest"], workout:["recovery","endurance"], time:"25 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Sea bream fillet',dbKey:'sea_bream',qty:200,unit:'g'},
+      {id:'p2',label:'Swiss chard',dbKey:'swiss_chard',qty:350,unit:'g'},
+      {id:'p3',label:'Boiled potatoes',dbKey:'boiled_potato',qty:250,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:2,unit:'piece'}
+    ],
+    steps:[
+      "Boil potato chunks 12–15 min until tender; drain.",
+      "Poach the sea bream in simmering water with a slice of lemon and a bay leaf, 6–8 min, until it flakes easily.",
+      "Boil the Swiss chard 3–4 min until just wilted and tender; drain well.",
+      "Plate the fish over the chard and potatoes, then finish generously with raw olive oil, lemon, and black pepper."
+    ]
+  },
+  {
+    id:13, name:"Grilled Sea Bass with Spinach & Sweet Potato", emoji:"🐟", tag:"Dinner", cats:["dinner"],
+    method:"Grilled", methodCat:"grilled",
+    methodNote:"Sea bass skin crisps well on a hot dry grill — a quick method that suits its delicate, flaky texture.",
+    timing:["afternoon","evening"], workout:["strength","endurance"], time:"25 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Sea bass fillet',dbKey:'sea_bass',qty:200,unit:'g'},
+      {id:'p2',label:'Spinach',dbKey:'spinach',qty:350,unit:'g'},
+      {id:'p3',label:'Boiled sweet potato',dbKey:'sweet_potato_boiled',qty:250,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:2,unit:'piece'}
+    ],
+    steps:[
+      "Boil sweet potato chunks 12–15 min until tender; drain.",
+      "Pat the sea bass dry and grill skin-side down 4–5 min, then flip 2–3 min, until just cooked through.",
+      "Wilt the spinach in a dry, hot pan with a splash of water, 2–3 min.",
+      "Plate the fish over the spinach and sweet potato; finish with raw olive oil and lemon."
+    ]
+  },
+  {
+    id:14, name:"Pre-Workout Rice & Egg Bowl", emoji:"🍚", tag:"Breakfast", cats:["breakfast"],
+    method:"Boiled", methodCat:"boiled",
+    methodNote:"Rice is used here — and only here — because it digests fast, making it ideal right before training.",
+    timing:["early-morning","morning"], workout:["cardio","hiit","strength"], time:"15 min", serves:"1", allowRice:true,
+    ingredients:[
+      {id:'p1',label:'White rice, cooked',dbKey:'rice_cooked',qty:150,unit:'g'},
+      {id:'p2',label:'Eggs',dbKey:'egg',qty:2,unit:'piece'},
+      {id:'p3',label:'Banana',dbKey:'banana',qty:1,unit:'piece'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Boil rice according to package directions.",
+      "Boil eggs 8 min, peel and slice.",
+      "Plate rice with eggs and banana on the side; drizzle rice with raw olive oil.",
+      "Eat 60–90 min before training for fast-digesting energy."
+    ]
+  },
+  {
+    id:15, name:"Cooked Veggie & Egg Scramble", emoji:"🍳", tag:"Breakfast", cats:["breakfast"],
+    method:"Cooked", methodCat:"cooked",
+    methodNote:"Dry-scrambled in a non-stick pan — olive oil is added raw afterward, never heated.",
+    timing:["early-morning","morning"], workout:["strength","hiit"], time:"15 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Eggs',dbKey:'egg',qty:3,unit:'piece'},
+      {id:'p2',label:'Bell pepper',dbKey:'bell_pepper',qty:60,unit:'g'},
+      {id:'p3',label:'Spinach',dbKey:'spinach',qty:50,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Sauté bell pepper in a dry non-stick pan with a splash of water, 3 min.",
+      "Add spinach and eggs, scramble gently until just set.",
+      "Plate and drizzle with raw olive oil off the heat."
+    ]
+  },
+  {
+    id:16, name:"Cooked Turkey & Vegetable Skillet", emoji:"🥘", tag:"Dinner", cats:["dinner"],
+    method:"Cooked", methodCat:"cooked",
+    methodNote:"Browned dry in a hot pan; olive oil goes on raw at the end to protect its nutrients.",
+    timing:["afternoon","evening"], workout:["strength","hiit"], time:"25 min", serves:"2", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Ground turkey',dbKey:'turkey_breast',qty:300,unit:'g',swappable:true},
+      {id:'p2',label:'Zucchini',dbKey:'zucchini',qty:150,unit:'g'},
+      {id:'p3',label:'Bell pepper',dbKey:'bell_pepper',qty:100,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:2,unit:'piece'}
+    ],
+    steps:[
+      "Brown turkey in a dry, hot non-stick skillet, breaking it up, 6–8 min.",
+      "Add zucchini and pepper, cook 5 more minutes until tender.",
+      "Remove from heat, stir in raw olive oil before serving."
+    ]
+  },
+  {
+    id:17, name:"Cooked Chicken & Pepper Stir-Fry", emoji:"🥢", tag:"Dinner", cats:["dinner"],
+    method:"Cooked", methodCat:"cooked",
+    methodNote:"Stir-fried dry over high heat for speed and texture; olive oil finishes the dish raw.",
+    timing:["evening"], workout:["recovery","cardio"], time:"20 min", serves:"2", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Chicken breast, sliced',dbKey:'chicken_breast',qty:300,unit:'g',swappable:true},
+      {id:'p2',label:'Bell pepper',dbKey:'bell_pepper',qty:150,unit:'g'},
+      {id:'p3',label:'Edamame',dbKey:'edamame',qty:100,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:2,unit:'piece'}
+    ],
+    steps:[
+      "Stir-fry chicken in a dry, very hot wok or pan 5–6 min until cooked through.",
+      "Add pepper and edamame, cook 3–4 more minutes.",
+      "Off the heat, stir in raw olive oil and a splash of low-sodium soy sauce."
+    ]
+  },
+  {
+    id:18, name:"Cooked Bluefin Tuna & Spinach Skillet", emoji:"🐟", tag:"Dinner", cats:["dinner"],
+    method:"Cooked", methodCat:"cooked",
+    methodNote:"Seared dry for a quick crust; raw olive oil added after cooking keeps the fat undamaged by heat.",
+    timing:["evening"], workout:["recovery"], time:"15 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Bluefin tuna',dbKey:'bluefin_tuna',qty:150,unit:'g',swappable:true},
+      {id:'p2',label:'Spinach',dbKey:'spinach',qty:100,unit:'g'},
+      {id:'p3',label:'Tomato',dbKey:'tomato',qty:80,unit:'g'},
+      {id:'p4',label:'Olive oil (raw, drizzled)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Sear tuna in a dry, hot non-stick pan 1–2 min per side — keep the center pink.",
+      "In the same pan, wilt spinach and tomato with a splash of water.",
+      "Plate together and finish with raw olive oil."
+    ]
+  },
+  {
+    id:19, name:"Olive Oil Oats with Banana", emoji:"🥣", tag:"Breakfast", cats:["breakfast","vegan"],
+    method:"Cooked", methodCat:"cooked",
+    methodNote:"Oats are simmered in water; olive oil is stirred in raw at the end, never boiled with the oats.",
+    timing:["morning"], workout:["endurance","cardio"], time:"12 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Dry oats',dbKey:'oats',qty:50,unit:'g'},
+      {id:'p2',label:'Banana',dbKey:'banana',qty:1,unit:'piece'},
+      {id:'p3',label:'Olive oil (raw, stirred in)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Simmer oats in water (or milk of choice) 8–10 min, stirring occasionally.",
+      "Off the heat, stir in raw olive oil and a pinch of salt.",
+      "Top with sliced banana."
+    ]
+  },
+  {
+    id:20, name:"Turkey & Cheese Wholewheat Toast", emoji:"🥪", tag:"Snack", cats:["snack"],
+    method:"Cooked", methodCat:"cooked",
+    methodNote:"Just toasted, dry — no frying. A simple, gut-friendly bread option since it's a lighter wholewheat (~200 kcal/100g), not refined white bread.",
+    timing:["morning","afternoon"], workout:["strength","recovery"], time:"5 min", serves:"1", allowRice:false,
+    ingredients:[
+      {id:'p1',label:'Wholewheat bread slices',dbKey:'wholewheat_bread',qty:2,unit:'piece'},
+      {id:'p2',label:'Turkey salami',dbKey:'turkey_salami',qty:2,unit:'piece',swappable:true},
+      {id:'p3',label:'Cheese (thin slice)',dbKey:'cheese_slice',qty:1,unit:'piece'},
+      {id:'p4',label:'Tomato slices',dbKey:'tomato',qty:30,unit:'g'},
+      {id:'p5',label:'Olive oil (raw, drizzled, optional)',dbKey:'olive_oil',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Lightly toast the bread slices, dry — no oil in the toaster or pan.",
+      "Layer turkey salami, cheese, and tomato between the slices.",
+      "Drizzle the inside with a little raw olive oil if you like, then close the sandwich."
+    ]
+  }
+];
+
+/* Bonus intra-workout / no-cook items — kept outside the 20-recipe count */
+const extras = [
+  {
+    id:101, name:"Date & Sea Salt Energy Chews", emoji:"🌴", tag:"Intra-Workout", cats:["intra-workout","snack"],
+    method:"No-cook", methodCat:"intra-workout",
+    methodNote:"No cooking needed — fast natural sugars plus sodium for a quick lift mid-session.",
+    timing:["early-morning","morning","afternoon","evening"], workout:["cardio","hiit","strength","recovery"],
+    time:"5 min", serves:"4", allowRice:false, isExtra:true,
+    ingredients:[
+      {id:'p1',label:'Medjool dates',dbKey:'dates',qty:8,unit:'piece'},
+      {id:'p2',label:'Olive oil (raw, optional)',dbKey:'olive_oil',qty:0,unit:'piece'}
+    ],
+    steps:[
+      "Press a pinch of sea salt into each pitted date.",
+      "Eat 1–2 mid-session if you feel low on energy — fast carbs plus sodium.",
+      "Pair with electrolyte water if you're sweating heavily."
+    ]
+  },
+  {
+    id:102, name:"Post-Workout Recovery Smoothie", emoji:"🥤", tag:"Recovery", cats:["recovery","snack","intra-workout"],
+    method:"No-cook", methodCat:"intra-workout",
+    methodNote:"Blended, not cooked — keeps protein and fruit nutrients intact for fast post-training absorption.",
+    timing:["afternoon","evening"], workout:["strength","hiit","recovery"], time:"5 min", serves:"1", allowRice:false, isExtra:true,
+    ingredients:[
+      {id:'p1',label:'Banana',dbKey:'banana',qty:1,unit:'piece'},
+      {id:'p2',label:'Greek yogurt',dbKey:'greek_yogurt',qty:200,unit:'g'},
+      {id:'p3',label:'Dates',dbKey:'dates',qty:2,unit:'piece'}
+    ],
+    steps:[
+      "Add all ingredients to a blender with a splash of water or milk.",
+      "Blend until smooth.",
+      "Drink within 30–60 minutes after training."
+    ]
+  },
+  {
+    id:103, name:"Greek Yogurt, Berry & Raw Honey Bowl", emoji:"🍯", tag:"Breakfast", cats:["breakfast","snack"],
+    method:"No-cook", methodCat:"intra-workout",
+    methodNote:"No cooking needed — raw honey is best stirred in unheated, which also keeps its natural enzymes intact. A morning-leaning bowl, light enough before training.",
+    timing:["early-morning","morning"], workout:["cardio","hiit","strength","recovery"],
+    time:"5 min", serves:"1", allowRice:false, isExtra:true,
+    ingredients:[
+      {id:'p1',label:'Greek yogurt',dbKey:'greek_yogurt',qty:200,unit:'g'},
+      {id:'p2',label:'Mixed berries',dbKey:'berries',qty:80,unit:'g'},
+      {id:'p3',label:'Raw honey',dbKey:'raw_honey',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Spoon Greek yogurt into a bowl.",
+      "Top with mixed berries.",
+      "Drizzle raw honey over the top just before eating — it's a breakfast-leaning sweetener, best enjoyed unheated."
+    ]
+  },
+  {
+    id:104, name:"Greek Yogurt, Banana & Maple Bowl", emoji:"🍁", tag:"Snack", cats:["snack","recovery","intra-workout"],
+    method:"No-cook", methodCat:"intra-workout",
+    methodNote:"No cooking needed — maple syrup is added raw, leaning toward an afternoon or post-training treat rather than a first-thing breakfast.",
+    timing:["afternoon","evening"], workout:["strength","hiit","recovery"],
+    time:"5 min", serves:"1", allowRice:false, isExtra:true,
+    ingredients:[
+      {id:'p1',label:'Greek yogurt',dbKey:'greek_yogurt',qty:200,unit:'g'},
+      {id:'p2',label:'Banana, sliced',dbKey:'banana',qty:1,unit:'piece'},
+      {id:'p3',label:'Maple syrup',dbKey:'maple_syrup',qty:1,unit:'piece'}
+    ],
+    steps:[
+      "Spoon Greek yogurt into a bowl.",
+      "Top with sliced banana.",
+      "Drizzle maple syrup over the top — a good fit for an afternoon snack or right after training."
+    ]
+  }
+];
+
+/* ===================== STATE & RENDERING ===================== */
+let userAnswers = { timing: null, workout: null, heat: null };
+const cardState = {}; // id -> array of ingredient objects (mutable copy)
+
+function cloneIngredients(r){ return r.ingredients.map(i => ({...i})); }
+function getState(r){
+  if(!cardState[r.id]) cardState[r.id] = cloneIngredients(r);
+  return cardState[r.id];
+}
+
+function totalsFor(list){
+  return list.reduce((acc, item) => {
+    const m = macroForItem(item);
+    acc.cal += m.cal; acc.p += m.p; acc.c += m.c; acc.f += m.f;
+    return acc;
+  }, {cal:0,p:0,c:0,f:0});
+}
+
+function fmt(n){ return Math.round(n); }
+
+function macroBarHTML(totals){
+  const pCal = totals.p*4, cCal = totals.c*4, fCal = totals.f*9;
+  const sum = pCal + cCal + fCal;
+  if(sum <= 0) return '';
+  const pPct = (pCal/sum*100).toFixed(0), cPct = (cCal/sum*100).toFixed(0), fPct = (100 - pPct - cPct).toFixed(0);
+  return `
+    <div class="macro-bar-wrap">
+      <div class="macro-bar"><span class="seg-p" style="width:${pPct}%"></span><span class="seg-c" style="width:${cPct}%"></span><span class="seg-f" style="width:${fPct}%"></span></div>
+      <div class="macro-legend"><span><i class="i-p"></i>Protein ${pPct}%</span><span><i class="i-c"></i>Carbs ${cPct}%</span><span><i class="i-f"></i>Fat ${fPct}%</span></div>
+    </div>`;
+}
+
+function addOnOptionsHTML(allowRice){
+  const opts = allowRice ? [RICE_KEY, ...addOnList] : addOnList;
+  return opts.map(o => `<option value="${o.key}|${o.unit}|${o.step}|${o.def}">${macroDB[o.key].label}</option>`).join('');
+}
+
+function renderIngredientRows(r){
+  const state = getState(r);
+  return state.map(ing => `
+    <div class="ing-row" data-card="${r.id}" data-ing="${ing.id}">
+      <label>
+        ${ing.swappable
+          ? `<select class="ing-swap" data-card="${r.id}" data-ing="${ing.id}">
+               <option value="chicken_breast" ${ing.dbKey==='chicken_breast'?'selected':''}>Chicken</option>
+               <option value="turkey_breast" ${ing.dbKey==='turkey_breast'?'selected':''}>Turkey</option>
+               <option value="bluefin_tuna" ${ing.dbKey==='bluefin_tuna'?'selected':''}>Bluefin Tuna</option>
+             </select>`
+          : `<span>${ing.label}</span>`}
+      </label>
+      <input type="number" class="ing-qty" data-card="${r.id}" data-ing="${ing.id}" value="${ing.qty}" min="0" step="${ing.unit==='piece'?1:10}">
+      <span class="unit">${ing.unit==='piece' ? 'pc' : ing.unit}</span>
+      <button class="ing-remove" data-card="${r.id}" data-ing="${ing.id}" title="Remove">✕</button>
+    </div>
+  `).join('');
+}
+
+function cardHTML(r, isTop){
+  const baseTotals = totalsFor(r.ingredients);
+  return `
+    <article class="card${isTop ? ' recommended' : ''}" data-card-id="${r.id}">
+      ${isTop ? '<span class="match-badge">Best match for you</span>' : ''}
+      <div class="card-top">
+        <span class="card-tag">${r.tag}</span>
+        <span class="card-emoji" aria-hidden="true">${r.emoji}</span>
+        <h3>${r.name}</h3>
+        <div class="card-meta"><span>⏱ ${r.time}</span><span>🍽 Serves ${r.serves}</span></div>
+        <span class="card-method">${r.method} · olive oil raw only</span>
+        <div class="method-note">${r.methodNote}</div>
+        <div class="card-timing">Best: ${r.timing.map(t=>t[0].toUpperCase()+t.slice(1)).join(', ')} · ${r.workout.map(w=>w[0].toUpperCase()+w.slice(1)).join(', ')}</div>
+      </div>
+      <div class="card-body">
+        ${macroBarHTML(baseTotals)}
+        <div class="macro-box" data-default-macros>
+          <div>${fmt(baseTotals.cal)}<span>kcal</span></div>
+          <div>${fmt(baseTotals.p)}g<span>Protein</span></div>
+          <div>${fmt(baseTotals.c)}g<span>Carbs</span></div>
+          <div>${fmt(baseTotals.f)}g<span>Fat</span></div>
+        </div>
+        <div class="ticket">
+          <strong>Shopping ticket</strong>
+          <ul>${r.ingredients.map(i => `<li>${i.qty}${i.unit==='piece'?' ×':''} ${i.unit!=='piece'?i.unit:''} ${i.label}</li>`).join('')}</ul>
+        </div>
+        <ol class="steps">${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+
+        <details class="customize">
+          <summary>Customize this meal &amp; recalc macros</summary>
+          <div class="customize-inner">
+            <div class="ing-list">${renderIngredientRows(r)}</div>
+
+            <div class="add-row">
+              <select class="add-select" data-card="${r.id}">
+                ${addOnOptionsHTML(r.allowRice)}
+              </select>
+              <input type="number" class="add-qty" data-card="${r.id}" value="50" min="1">
+              <button class="mini-btn add-btn" data-card="${r.id}">+ Add ingredient</button>
+            </div>
+            ${r.allowRice ? '' : '<div class="negligible-note">Rice is not offered here — it is reserved for fast-digesting pre-training meals only.</div>'}
+
+            <div class="boost-box">
+              <span class="boost-label">Need more of a specific macro? Add grams directly:</span>
+              <div class="boost-inputs">
+                <label>+Carbs (g)<input type="number" class="boost-c" data-card="${r.id}" value="0" min="0"></label>
+                <label>+Protein (g)<input type="number" class="boost-p" data-card="${r.id}" value="0" min="0"></label>
+                <label>+Fat (g)<input type="number" class="boost-f" data-card="${r.id}" value="0" min="0"></label>
+                <button class="mini-btn boost-btn" data-card="${r.id}">Apply</button>
+              </div>
+              <div class="negligible-note">Carbs add boiled potato · Protein adds bluefin tuna · Fat adds raw olive oil. Seasonings (salt, herbs, lemon) aren't tracked — their macros are negligible.</div>
+            </div>
+
+            <button class="recalc-btn" data-card="${r.id}">Recalculate macros</button>
+            <div class="live-macros" data-card="${r.id}"></div>
+          </div>
+        </details>
+
+        <div class="card-foot"><span>The Good Crate</span><span>${r.isExtra ? 'Bonus fuel' : 'No. ' + String(r.id).padStart(2,'0')}</span></div>
+      </div>
+    </article>
+  `;
+}
+
+function matchScore(r){
+  let score = 0;
+  if(userAnswers.timing){
+    if(userAnswers.timing === 'rest'){ if(r.timing.includes('rest') || r.workout.includes('recovery')) score += 1; }
+    else if(r.timing.includes(userAnswers.timing)) score += 1;
+  }
+  if(userAnswers.workout && r.workout.includes(userAnswers.workout)) score += 1;
+  return score;
+}
+
+const grid = document.getElementById('grid');
+
+function render(filter){
+  grid.innerHTML = '';
+  const hasAnswers = userAnswers.timing || userAnswers.workout;
+  const pool = recipes.concat(extras);
+  let list = pool.filter(r => filter === 'all' || r.cats.includes(filter) || r.methodCat === filter);
+
+  if(hasAnswers && filter === 'all'){
+    list = [...list].sort((a,b) => matchScore(b) - matchScore(a));
+  }
+
+  list.forEach(r => {
+    const score = hasAnswers ? matchScore(r) : 0;
+    const isTop = hasAnswers && filter === 'all' && score === 2;
+    grid.insertAdjacentHTML('beforeend', cardHTML(r, isTop));
+  });
+
+  if(filter === 'all'){
+    grid.insertAdjacentHTML('beforeend', `
+      <article class="card more">
+        <div class="card-body">
+          <span class="emoji-big" aria-hidden="true">🌱</span>
+          <h3>More on the way</h3>
+          <p style="color:#6b6552;font-size:0.9rem;max-width:220px;">New cuisines and diets get added regularly — have a request?</p>
+          <a class="btn btn-small" href="#grow" style="margin-top:10px;">Suggest one ↓</a>
+        </div>
+      </article>
+    `);
+  }
+}
+
+function findRecipe(id){
+  return recipes.find(r => String(r.id)===String(id)) || extras.find(r => String(r.id)===String(id));
+}
+
+/* Event delegation for the customizer (qty changes, swaps, add/remove, boosts, recalc) */
+grid.addEventListener('change', e => {
+  const cardId = e.target.dataset.card;
+  if(!cardId) return;
+  const r = findRecipe(cardId);
+  if(!r) return;
+  const state = getState(r);
+
+  if(e.target.classList.contains('ing-qty')){
+    const ingId = e.target.dataset.ing;
+    const ing = state.find(i => i.id === ingId);
+    if(ing) ing.qty = parseFloat(e.target.value) || 0;
+  }
+  if(e.target.classList.contains('ing-swap')){
+    const ingId = e.target.dataset.ing;
+    const ing = state.find(i => i.id === ingId);
+    if(ing) ing.dbKey = e.target.value;
+  }
+});
+
+grid.addEventListener('click', e => {
+  const cardId = e.target.dataset.card;
+  if(!cardId) return;
+  const r = findRecipe(cardId);
+  if(!r) return;
+  const state = getState(r);
+
+  if(e.target.classList.contains('ing-remove')){
+    const ingId = e.target.dataset.ing;
+    const idx = state.findIndex(i => i.id === ingId);
+    if(idx > -1) state.splice(idx,1);
+    e.target.closest('.ing-row').remove();
+  }
+
+  if(e.target.classList.contains('add-btn')){
+    const cardEl = e.target.closest('.customize-inner');
+    const select = cardEl.querySelector('.add-select');
+    const qtyInput = cardEl.querySelector('.add-qty');
+    const [key, unit] = select.value.split('|');
+    const newIng = {id:'x'+Date.now(), label:macroDB[key].label, dbKey:key, qty:parseFloat(qtyInput.value)||0, unit, removable:true};
+    state.push(newIng);
+    cardEl.querySelector('.ing-list').insertAdjacentHTML('beforeend', `
+      <div class="ing-row" data-card="${r.id}" data-ing="${newIng.id}">
+        <label><span>${newIng.label} (added)</span></label>
+        <input type="number" class="ing-qty" data-card="${r.id}" data-ing="${newIng.id}" value="${newIng.qty}" min="0" step="10">
+        <span class="unit">${newIng.unit==='piece'?'pc':newIng.unit}</span>
+        <button class="ing-remove" data-card="${r.id}" data-ing="${newIng.id}" title="Remove">✕</button>
+      </div>
+    `);
+  }
+
+  if(e.target.classList.contains('boost-btn')){
+    const cardEl = e.target.closest('.customize-inner');
+    const addC = parseFloat(cardEl.querySelector('.boost-c').value) || 0;
+    const addP = parseFloat(cardEl.querySelector('.boost-p').value) || 0;
+    const addF = parseFloat(cardEl.querySelector('.boost-f').value) || 0;
+    const ingList = cardEl.querySelector('.ing-list');
+
+    if(addC > 0){
+      const grams = Math.round(addC / 20 * 100); // boiled potato ~20g carbs/100g
+      const ing = {id:'boostC'+Date.now(), label:'Boiled potato (carb boost)', dbKey:'boiled_potato', qty:grams, unit:'g'};
+      state.push(ing);
+      ingList.insertAdjacentHTML('beforeend', `<div class="ing-row" data-card="${r.id}" data-ing="${ing.id}"><label><span>${ing.label}</span></label><input type="number" class="ing-qty" data-card="${r.id}" data-ing="${ing.id}" value="${ing.qty}" min="0" step="10"><span class="unit">g</span><button class="ing-remove" data-card="${r.id}" data-ing="${ing.id}">✕</button></div>`);
+    }
+    if(addP > 0){
+      const grams = Math.round(addP / 23 * 100); // bluefin tuna ~23g protein/100g
+      const ing = {id:'boostP'+Date.now(), label:'Bluefin tuna (protein boost)', dbKey:'bluefin_tuna', qty:grams, unit:'g'};
+      state.push(ing);
+      ingList.insertAdjacentHTML('beforeend', `<div class="ing-row" data-card="${r.id}" data-ing="${ing.id}"><label><span>${ing.label}</span></label><input type="number" class="ing-qty" data-card="${r.id}" data-ing="${ing.id}" value="${ing.qty}" min="0" step="10"><span class="unit">g</span><button class="ing-remove" data-card="${r.id}" data-ing="${ing.id}">✕</button></div>`);
+    }
+    if(addF > 0){
+      const units = Math.max(1, Math.round((addF / 13.5) * 10) / 10); // olive oil ~13.5g fat per tbsp
+      const ing = {id:'boostF'+Date.now(), label:'Olive oil, raw (fat boost)', dbKey:'olive_oil', qty:units, unit:'piece'};
+      state.push(ing);
+      ingList.insertAdjacentHTML('beforeend', `<div class="ing-row" data-card="${r.id}" data-ing="${ing.id}"><label><span>${ing.label}</span></label><input type="number" class="ing-qty" data-card="${r.id}" data-ing="${ing.id}" value="${ing.qty}" min="0" step="0.5"><span class="unit">tbsp</span><button class="ing-remove" data-card="${r.id}" data-ing="${ing.id}">✕</button></div>`);
+    }
+    cardEl.querySelector('.boost-c').value = 0;
+    cardEl.querySelector('.boost-p').value = 0;
+    cardEl.querySelector('.boost-f').value = 0;
+  }
+
+  if(e.target.classList.contains('recalc-btn')){
+    const totals = totalsFor(state);
+    const liveBox = e.target.closest('.customize-inner').nextElementSibling || document.querySelector(`.live-macros[data-card="${r.id}"]`);
+    const box = document.querySelector(`.live-macros[data-card="${r.id}"]`);
+    box.innerHTML = `Updated: ${fmt(totals.cal)} kcal · ${fmt(totals.p)}g protein · ${fmt(totals.c)}g carbs · ${fmt(totals.f)}g fat`;
+    box.classList.add('show');
+  }
+});
+
+document.querySelectorAll('.filter-row .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-row .pill').forEach(b => b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    render(btn.dataset.filter);
+  });
+});
+
+/* ---------- Donate modal ---------- */
+const donateOverlay = document.getElementById('donateOverlay');
+function openDonate(){ donateOverlay.classList.add('open'); }
+function closeDonate(){ donateOverlay.classList.remove('open'); }
+document.getElementById('openDonate').addEventListener('click', openDonate);
+document.getElementById('openDonate2').addEventListener('click', openDonate);
+document.getElementById('closeDonate').addEventListener('click', closeDonate);
+donateOverlay.addEventListener('click', e => { if(e.target === donateOverlay) closeDonate(); });
+
+/* ---------- Quiz modal ---------- */
+const quizOverlay = document.getElementById('quizOverlay');
+const quizStep1 = document.getElementById('quizStep1');
+const quizStep2 = document.getElementById('quizStep2');
+const prog1 = document.getElementById('prog1');
+const prog2 = document.getElementById('prog2');
+const recoBanner = document.getElementById('recoBanner');
+const recoText = document.getElementById('recoText');
+
+function openQuiz(){ quizOverlay.classList.add('open'); goToStep(1); }
+function closeQuiz(){ quizOverlay.classList.remove('open'); }
+function goToStep(n){
+  quizStep1.classList.toggle('active', n===1);
+  quizStep2.classList.toggle('active', n===2);
+  prog1.classList.toggle('done', !!userAnswers.timing || n===1);
+  prog2.classList.toggle('done', n===2 && !!userAnswers.timing);
+}
+
+document.querySelectorAll('#quizStep1 .quiz-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    userAnswers.timing = btn.dataset.timing;
+    document.querySelectorAll('#quizStep1 .quiz-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    prog1.classList.add('done');
+    setTimeout(() => goToStep(2), 160);
+  });
+});
+document.querySelectorAll('#quizStep2 .quiz-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    userAnswers.workout = btn.dataset.workout;
+    document.querySelectorAll('#quizStep2 .quiz-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    prog2.classList.add('done');
+    setTimeout(() => { closeQuiz(); showRecoBanner(); document.querySelector('.pill[data-filter="all"]').click(); }, 220);
+  });
+});
+document.getElementById('quizBack').addEventListener('click', () => goToStep(1));
+document.querySelectorAll('.heat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    userAnswers.heat = btn.dataset.heat === 'yes';
+    document.querySelectorAll('.heat-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+});
+document.getElementById('skipQuiz').addEventListener('click', () => {
+  userAnswers = { timing: null, workout: null, heat: null };
+  closeQuiz(); recoBanner.style.display = 'none'; render('all');
+});
+document.getElementById('closeQuiz').addEventListener('click', closeQuiz);
+document.getElementById('reopenQuiz').addEventListener('click', openQuiz);
+document.getElementById('changeAnswers').addEventListener('click', openQuiz);
+
+function showRecoBanner(){
+  const timingLabel = {'early-morning':'an early-morning fasted session', morning:'a morning session', afternoon:'an afternoon session', evening:'an evening session', rest:'a rest day'}[userAnswers.timing] || 'your day';
+  const workoutLabel = {strength:'strength training', cardio:'cardio', hiit:'HIIT', recovery:'recovery / mobility'}[userAnswers.workout] || 'your workout';
+  let html = `Showing picks for <strong>${timingLabel}</strong> + <strong>${workoutLabel}</strong> — best matches are highlighted below.`;
+  if(userAnswers.heat === true){
+    html += `<span class="electrolyte-tip">🧂 Training in heat or direct sun raises sweat losses — add electrolytes (sodium, potassium, magnesium) to your water, not just plain water.</span>`;
+  }
+  if(userAnswers.timing === 'early-morning' || userAnswers.workout === 'cardio' || userAnswers.workout === 'hiit'){
+    html += `<span class="electrolyte-tip">🌴 Feeling low mid-session? A couple of dates make an easy intra-workout carb — see the Intra-Workout filter.</span>`;
+  }
+  recoText.innerHTML = html;
+  recoBanner.style.display = 'flex';
+}
+
+render('all');
+window.addEventListener('load', () => { setTimeout(openQuiz, 400); });
+
+/* ---------- Sticky header shadow ---------- */
+const siteHeader = document.querySelector('header');
+window.addEventListener('scroll', () => {
+  siteHeader.classList.toggle('scrolled', window.scrollY > 8);
+}, {passive:true});
+
+/* ---------- Scroll reveal ---------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+function observeReveals(){
+  document.querySelectorAll('.reveal:not(.in-view)').forEach(el => revealObserver.observe(el));
+}
+observeReveals();
+const gridObserver = new MutationObserver(() => {
+  document.querySelectorAll('.grid .card').forEach((el,i) => {
+    if(!el.classList.contains('reveal-set')){
+      el.classList.add('reveal','reveal-set');
+      el.style.transitionDelay = (Math.min(i,8)*0.04) + 's';
+    }
+  });
+  observeReveals();
+});
+gridObserver.observe(grid, {childList:true});
+</script>
+
+</body>
+</html>
